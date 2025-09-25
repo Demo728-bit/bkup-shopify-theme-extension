@@ -1,0 +1,55 @@
+<div class="custom-form">
+  <form id="userForm">
+    <label>Username</label>
+    <input type="text" name="username" required />
+
+    <label>Email</label>
+    <input type="email" name="email" required />
+
+    <button type="submit">Submit</button>
+  </form>
+  <p id="formResponse"></p>
+</div>
+
+<script>
+document.getElementById("userForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  const data = {
+    username: e.target.username.value,
+    email: e.target.email.value
+  };
+
+  try {
+    const res = await fetch("http://localhost:5000/api/save-user", {  // ⚠️ Localhost Shopify me kaam nahi karega
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+    document.getElementById("formResponse").innerText = result.message;
+  } catch (err) {
+    document.getElementById("formResponse").innerText = "Error submitting form!";
+    console.error(err);
+  }
+});
+</script>
+
+{% schema %}
+  {
+    "name": "Registration form",
+    "target": "section",
+    "class": "app_registration_form_wrpr",
+    "stylesheet": "app-form.css",
+    "javascript": "app-form.js",
+    "settings": [
+        {
+            "type": "text",
+            "id": "heading",
+            "label": "Title",
+            "default": "Registration"
+        }
+    ]
+  }
+{% endschema %}
